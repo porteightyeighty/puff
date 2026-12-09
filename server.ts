@@ -14,7 +14,11 @@ const valid = (e: any) =>
   e && UUID.test(e.id) && Number.isFinite(e.ts) &&
   ((e.type === 'tap' && (e.kind === 'vape' || e.kind === 'gum')) || (e.type === 'undo' && UUID.test(e.target)));
 // Store only the known fields so clients can't stash arbitrary payloads.
-const clean = (e: any) => (e.type === 'tap' ? { id: e.id, ts: e.ts, type: e.type, kind: e.kind } : { id: e.id, ts: e.ts, type: e.type, target: e.target });
+// A future ts (fast phone clock or a forged event) would freeze the counter, so cap it at server time.
+const clean = (e: any) => {
+  const ts = Math.min(e.ts, Date.now());
+  return e.type === 'tap' ? { id: e.id, ts, type: e.type, kind: e.kind } : { id: e.id, ts, type: e.type, target: e.target };
+};
 
 const DIST = resolve('dist');
 

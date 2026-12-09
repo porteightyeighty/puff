@@ -1,8 +1,8 @@
-import { test, expect, afterAll } from 'bun:test';
+import { test, expect } from 'bun:test';
 process.env.PORT = '0';
 process.env.DB = ':memory:';
 const { server } = await import('./server.ts');
-afterAll(() => server.stop());
+
 
 const base = `http://localhost:${server.port}/api/logs`;
 const log = () => crypto.randomUUID();
@@ -53,4 +53,10 @@ test('rejects garbage', async () => {
   ];
   for (const b of bad) expect((await post(l, b)).status).toBe(400);
   expect((await get(l)).events).toEqual([]);
+});
+
+test('future timestamps are capped at server time', async () => {
+  const l = log(), t = { ...tap(), ts: Date.now() + 1e12 };
+  await post(l, [t]);
+  expect((await get(l)).events[0].ts).toBeLessThanOrEqual(Date.now());
 });
