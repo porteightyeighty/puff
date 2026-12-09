@@ -1,14 +1,15 @@
 # Puff
 
-Phone web app: time since last vape, time since last nicotine gum, undo, synced across devices by link.
+Phone web app: did I vape / have nicotine gum today, day streaks for each, undo, synced across devices by link.
 
     bun install && bun test        # tests
     bun run build && bun server.ts # local, http://localhost:3000
 
 ## Deploy (Railway)
 
-Push to `main` deploys. Settings not in `railway.json`:
+Push to `main` deploys (it waits for GitHub checks on the commit, if there are any).
+All Railway settings live in `.railway/railway.ts`: sleep when idle, the volume at `/data`, `DB`, and
+`RAILPACK_NO_SPA=1` (without it Railpack serves `dist/` with Caddy and the API never runs).
 
-- `RAILPACK_NO_SPA=1`: otherwise Railpack serves `dist/` with Caddy and `server.ts` never runs (no API).
-- `DB=/data/puff.db` on a volume mounted at `/data`.
-- Wait for CI is on: deploys wait for GitHub checks on the commit, if there are any.
+    railway config plan    # preview changes to Railway
+    railway config apply   # apply them
