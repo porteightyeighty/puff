@@ -6,9 +6,9 @@ export function fold(events) {
   return { vape: latest('vape'), gum: latest('gum'), last: live.at(-1)?.id ?? null };
 }
 
-export function ago(ms) {
-  const m = Math.floor(ms / 60_000), h = Math.floor(m / 60), d = Math.floor(h / 24);
-  if (d) return `${d}d ${h % 24}h`;
-  if (h) return `${h}h ${m % 60}m`;
-  return m ? `${m}m` : '<1m';
+// Calendar days between two times in the phone's time zone: 0 = same day, 1 = yesterday.
+// Counting via local midnights (and rounding) keeps 23h/25h DST days from skewing it.
+export function daysSince(ts, now) {
+  const midnight = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+  return Math.round((midnight(now) - midnight(ts)) / 86_400_000);
 }

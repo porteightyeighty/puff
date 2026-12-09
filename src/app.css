@@ -1,18 +1,19 @@
 :root {
   font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
   color-scheme: light dark;
-  --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #6e6e73; --tint: #0d9488; --fill: #7676801f;
+  --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #6e6e73; --tint: #0d9488; --fill: #7676801f; --warn: #c2410c;
   -webkit-tap-highlight-color: transparent;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #000; --card: #1c1c1e; --text: #f5f5f7; --muted: #98989f; --tint: #2dd4bf; --fill: #7676803d; }
+  :root { --bg: #000; --card: #1c1c1e; --text: #f5f5f7; --muted: #98989f; --tint: #2dd4bf; --fill: #7676803d; --warn: #fb923c; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); }
 main { max-width: 34rem; margin: 0 auto; padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.75rem; }
 .card { background: var(--card); border-radius: 16px; padding: 1rem; }
 h2 { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--muted); }
-.streak { margin: 0.25rem 0 0; font-size: 2.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.today { margin: 0.25rem 0 0; font-size: 1.75rem; font-weight: 700; color: var(--tint); }
+.today.yes { color: var(--warn); }
 .muted { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .center { text-align: center; }
 button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); min-height: 48px; padding: 0 1rem; }
